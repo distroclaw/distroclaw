@@ -149,7 +149,7 @@ jobs:
         working-directory: ${{ steps.tree.outputs.dir }}
         run: npm run prepare-engine -- --no-model --update-lock
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: inputs.update_lock
         with:
           name: engine-lock
@@ -222,7 +222,7 @@ jobs:
           }
 
       # Only after every test passed. The release itself is made by hand.
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: ${{ !inputs.update_lock }}
         with:
           name: DistroClaw-Setup-windows-x64
